@@ -54,6 +54,15 @@ it('can be created from a string with spaces', function () {
         ->and($xyz->z())->toBe(99.0308);
 });
 
+it('can be created from a string with single digit values', function () {
+    $xyz = Xyz::fromString('xyz(0,5,1.5)');
+
+    expect($xyz)->toBeInstanceOf(Xyz::class)
+        ->and($xyz->x())->toBe(0.0)
+        ->and($xyz->y())->toBe(5.0)
+        ->and($xyz->z())->toBe(1.5);
+});
+
 it('cant be created from malformed string', function () {
     Xyz::fromString('xyz(31.3469,31.4749,99.0308');
 })->throws(InvalidColorValue::class);
