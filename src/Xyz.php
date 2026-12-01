@@ -19,7 +19,7 @@ class Xyz implements Color
         Validate::xyzColorString($string);
 
         $matches = null;
-        preg_match('/xyz\( *(\d{1,2}\.?\d+? *, *\d{1,3}\.?\d+? *, *\d{1,3}\.?\d+?) *\)/i', $string, $matches);
+        preg_match('/xyz\( *(\d{1,2}\.?\d* *, *\d{1,3}\.?\d* *, *\d{1,3}\.?\d*) *\)/i', $string, $matches);
 
         $channels = explode(',', $matches[1]);
         [$x, $y, $z] = array_map('trim', $channels);
