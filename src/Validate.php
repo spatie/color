@@ -144,7 +144,7 @@ final class Validate
 
     public static function xyzColorString(string $string): void
     {
-        if (! preg_match('/^ *xyz\( *\d{1,2}\.?\d+? *, *\d{1,3}\.?\d+? *, *\d{1,3}\.?\d+? *\) *$/i', $string)) {
+        if (! preg_match('/^ *xyz\( *\d{1,2}(?:\.\d+)? *, *\d{1,3}(?:\.\d+)? *, *\d{1,3}(?:\.\d+)? *\) *$/i', $string)) {
             throw InvalidColorValue::malformedXyzColorString($string);
         }
     }
