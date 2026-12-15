@@ -54,6 +54,37 @@ it('can be created from a string with spaces', function () {
         ->and($xyz->z())->toBe(99.0308);
 });
 
+it('can be created from a string with integer values', function (string $string, float $x, float $y, float $z) {
+    $xyz = Xyz::fromString($string);
+
+    expect($xyz)->toBeInstanceOf(Xyz::class)
+        ->and($xyz->x())->toBe($x)
+        ->and($xyz->y())->toBe($y)
+        ->and($xyz->z())->toBe($z);
+})->with([
+    ['xyz(9,9,9)', 9.0, 9.0, 9.0],
+    ['xyz(0,5,1.5)', 0.0, 5.0, 1.5],
+    ['xyz(000,0017,00108)', 0.0, 17.0, 108.0],
+    ['xyz(95.047,100,108.883)', 95.047, 100.0, 108.883],
+]);
+
+it('can be recreated from its own string representation', function () {
+    $xyz = new Xyz(0, 0, 0);
+    $recreated = Xyz::fromString((string) $xyz);
+
+    expect($recreated->x())->toBe(0.0)
+        ->and($recreated->y())->toBe(0.0)
+        ->and($recreated->z())->toBe(0.0);
+});
+
+it('cant be created from a string with a trailing decimal point', function (string $string) {
+    Xyz::fromString($string);
+})->with([
+    'xyz(9.,9,9)',
+    'xyz(9,9.,9)',
+    'xyz(9,9,9.)',
+])->throws(InvalidColorValue::class);
+
 it('cant be created from malformed string', function () {
     Xyz::fromString('xyz(31.3469,31.4749,99.0308');
 })->throws(InvalidColorValue::class);
