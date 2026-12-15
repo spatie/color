@@ -2,6 +2,17 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.2 - 2026-12-15
+
+### Fixed
+
+- Parse XYZ strings with single-digit integer components, including `xyz(0,0,0)`, so black colors round-trip through their string representation.
+- Preserve support for leading-zero integer components and mixed integer/fractional values. Trailing decimal points remain invalid.
+
+Thanks @samipuro for the report, fix, and mixed-value regression case in #105, and @amalsaidov for the fix and round-trip regression test in #106.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.1...2.1.2
+
 ## 2.1.1 - 2026-11-26
 
 ### Fixed
