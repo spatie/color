@@ -2,6 +2,18 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.3 - 2026-12-15
+
+### Fixed
+
+- Round RGB-to-HSB hue after converting it to degrees, preserving the exact hue and RGB round-trip for basic colors such as yellow, green, and blue.
+
+Saturation and brightness rounding remain unchanged.
+
+Thanks @mokshupadhyay for the fix and regression tests in https://github.com/spatie/color/pull/104.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.2...2.1.3
+
 ## 2.1.2 - 2026-12-15
 
 ### Fixed
