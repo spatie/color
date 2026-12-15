@@ -117,6 +117,17 @@ it('can be converted to hsb', function () {
         ->and($hsb->brightness())->toBe(50.0);
 });
 
+it('keeps the exact hue when converted to hsb', function (int $red, int $green, int $blue, float $hue) {
+    $hsb = (new Rgb($red, $green, $blue))->toHsb();
+
+    expect($hsb->hue())->toBe($hue)
+        ->and((string) $hsb->toRgb())->toBe("rgb({$red},{$green},{$blue})");
+})->with([
+    'yellow' => [255, 255, 0, 60.0],
+    'green' => [0, 255, 0, 120.0],
+    'blue' => [0, 0, 255, 240.0],
+]);
+
 it('can be converted to hsl', function () {
     $rgb = new Rgb(55, 155, 255);
     $hsl = $rgb->toHsl();
