@@ -26,7 +26,7 @@ final class Distance
         $sum += pow($lab1->a() - $lab2->a(), 2);
         $sum += pow($lab1->b() - $lab2->b(), 2);
 
-        return max(min(sqrt($sum), 100), 0);
+        return sqrt($sum);
     }
 
     public static function CIE94(Color|string $color1, Color|string $color2, int $textiles = 0): float

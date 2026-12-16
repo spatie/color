@@ -1,5 +1,6 @@
 <?php
 
+use Spatie\Color\CIELab;
 use Spatie\Color\Distance;
 use Spatie\Color\Hex;
 use Spatie\Color\Rgb;
@@ -10,6 +11,12 @@ it('can compare distance using CIE76', function () {
     $distance = Distance::CIE76($color1, $color2);
 
     expect($distance)->toBe(16.35058714542080);
+});
+
+it('can measure a CIE76 distance greater than 100', function () {
+    $distance = Distance::CIE76(new CIELab(50, 60, 0), new CIELab(50, -60, 0));
+
+    expect($distance)->toBe(120.0);
 });
 
 it('can compare distance using CIE76 and string colors', function () {
