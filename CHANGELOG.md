@@ -2,6 +2,23 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.4 - 2026-12-16
+
+### Fixed
+
+- Return the full CIE76 colour distance instead of clipping valid values above 100.
+- Correct the CIE76 distance value in the README example.
+
+### Compatibility note
+
+CIE76 distance is no longer capped at 100. Code that relies on a 0–100 range, such as `distance <= 100` or percentage maths, may now receive larger values and behave differently. For example, a distance previously returned as 100 may now be 120, so `100 - distance` would return -20 instead of 0.
+
+CIE94 and CIEDE2000 were never capped at 100 and are unchanged.
+
+Thanks @manch1915 (Levon Oganesian) for the fix and regression test in https://github.com/spatie/color/pull/107.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.3...2.1.4
+
 ## 2.1.3 - 2026-12-15
 
 ### Fixed
