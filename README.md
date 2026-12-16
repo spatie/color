@@ -56,7 +56,7 @@ echo $ratio; // 15.0
 
 $cie76_distance = Distance::CIE76($rgb, $hex2);
 $cie76_distance = Distance::CIE76('rgba(55,155,255,1)', '#2d78c8'); // Outputs the same thing, Factory is built-in to all comparison functions
-echo $cie76_distance; // 55.89468042667388
+echo $cie76_distance; // 16.35058714542080
 
 $cie94_distance = Distance::CIE94($rgb, $hex2);
 echo $cie94_distance; // 13.49091942790753
