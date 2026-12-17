@@ -25,20 +25,20 @@ echo $rgb; // rgb(55,155,255)
 
 $rgba = $rgb->toRgba(); // `Spatie\Color\Rgba`
 $rgba->alpha(); // 1
-echo $rgba; // rgba(55,155,255,1)
+echo $rgba; // rgba(55,155,255,1.00)
 
 $hex = $rgb->toHex(); // `Spatie\Color\Hex`
-$rgba->alpha(); // ff
+$hex->alpha(); // ff
 echo $hex; // #379bff
 
 $cmyk = $rgb->toCmyk(); // `Spatie\Color\Cmyk`
-echo $cmyk; // cmyk(78,39,0,0)
+echo $cmyk; // cmyk(78%,39%,0%,0%)
 
 $hsl = $rgb->toHsl(); // `Spatie\Color\Hsl`
-echo $hsl; // hsl(210,100%,100%)
+echo $hsl; // hsl(210,100%,61%)
 
 $hsb = $rgb->toHsb(); // `Spatie\Color\Hsb`
-echo $hsb; // hsl(210,78.4%,100%)
+echo $hsb; // hsb(210,78%,100%)
 
 $lab = $rgb->toCIELab();
 echo $lab; // CIELab(62.91,5.34,-57.73)
@@ -52,7 +52,7 @@ echo $argb; // argb(0.50,55,155,255)
 $hex2 = Hex::fromString('#2d78c8');
 
 $ratio = Contrast::ratio(Hex::fromString('#f0fff0'), Hex::fromString('#191970')); 
-echo $ratio; // 15.0
+echo $ratio; // 15.05
 
 $cie76_distance = Distance::CIE76($rgb, $hex2);
 $cie76_distance = Distance::CIE76('rgba(55,155,255,1)', '#2d78c8'); // Outputs the same thing, Factory is built-in to all comparison functions
