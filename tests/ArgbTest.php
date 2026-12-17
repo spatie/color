@@ -73,6 +73,10 @@ it('cant be created from malformed string', function () {
     Argb::fromString('argb(0.5,55,155,255');
 })->throws(InvalidColorValue::class);
 
+it('rejects a missing alpha channel', function () {
+    Argb::fromString('argb(,55,155,255)');
+})->throws(InvalidColorValue::class);
+
 it('cant be created from a string with text around', function () {
     Argb::fromString('abc argb(0.5,55,155,255) abc');
 })->throws(InvalidColorValue::class);

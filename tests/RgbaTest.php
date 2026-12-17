@@ -73,6 +73,10 @@ it('cant be created from malformed string', function () {
     Rgba::fromString('rgba(55,155,255,0.5');
 })->throws(InvalidColorValue::class);
 
+it('rejects a missing alpha channel', function () {
+    Rgba::fromString('rgba(55,155,255,)');
+})->throws(InvalidColorValue::class);
+
 it('cant be created from a string with text around', function () {
     Rgba::fromString('abc rgba(55,155,255,0.5) abc');
 })->throws(InvalidColorValue::class);
