@@ -113,9 +113,18 @@ it('can be converted to hsb', function () {
     $hsb = $rgb->toHsb();
 
     expect($hsb->hue())->toBe(0.0)
-        ->and($hsb->saturation())->toBe(20.0)
-        ->and($hsb->brightness())->toBe(50.0);
+        ->and($hsb->saturation())->toBe(20.31)
+        ->and($hsb->brightness())->toBe(50.2);
 });
+
+it('preserves near-black and near-white colors when converting through hsb', function (int $red, int $green, int $blue) {
+    $rgb = new Rgb($red, $green, $blue);
+
+    expect((string) $rgb->toHsb()->toRgb())->toBe((string) $rgb);
+})->with([
+    'near black' => [1, 0, 0],
+    'near white' => [255, 254, 254],
+]);
 
 it('keeps the exact hue when converted to hsb', function (int $red, int $green, int $blue, float $hue) {
     $hsb = (new Rgb($red, $green, $blue))->toHsb();
