@@ -29,15 +29,21 @@ it('cant be initialized with an alpha value higher than 1', function () {
     new Rgba(255, 255, 255, 1.5);
 })->throws(InvalidColorValue::class);
 
-it('can be created from a string', function () {
-    $rgba = Rgba::fromString('rgba(55,155,255,0.5)');
+it('can be created from a string', function (string $alpha, float $expectedAlpha) {
+    $rgba = Rgba::fromString("rgba(55,155,255,{$alpha})");
 
     expect($rgba)->toBeInstanceOf(Rgba::class)
         ->and($rgba->red())->toBe(55)
         ->and($rgba->green())->toBe(155)
         ->and($rgba->blue())->toBe(255)
-        ->and($rgba->alpha())->toBe(0.5);
-});
+        ->and($rgba->alpha())->toBe($expectedAlpha);
+})->with([
+    ['0', 0.0],
+    ['1', 1.0],
+    ['0.5', 0.5],
+    ['00.25', 0.25],
+    ['01.0', 1.0],
+]);
 
 it('can be created with an opacity value without leading zero', function () {
     $rgba = Rgba::fromString('rgba(55,155,255,.555)');
@@ -72,6 +78,10 @@ it('can be created from a string with spaces', function () {
 it('cant be created from malformed string', function () {
     Rgba::fromString('rgba(55,155,255,0.5');
 })->throws(InvalidColorValue::class);
+
+it('rejects a missing alpha channel', function (string $alpha) {
+    Rgba::fromString("rgba(55,155,255,{$alpha})");
+})->with(['', '   '])->throws(InvalidColorValue::class);
 
 it('cant be created from a string with text around', function () {
     Rgba::fromString('abc rgba(55,155,255,0.5) abc');
