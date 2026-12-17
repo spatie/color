@@ -6,8 +6,6 @@ use Spatie\Color\Exceptions\InvalidColorValue;
 
 final class Validate
 {
-    private const ALPHA_CHANNEL = '(?:[01]+(?:\.\d+)?|\.\d+)';
-
     public static function CIELabValue(float $value, string $name): void
     {
         if ($name === 'l' && ($value < 0 || $value > 100)) {
@@ -89,14 +87,14 @@ final class Validate
 
     public static function rgbaColorString(string $string): void
     {
-        if (! preg_match('/^ *rgba\( *\d{1,3} *, *\d{1,3} *, *\d{1,3} *, *' . self::ALPHA_CHANNEL . ' *\) *$/i', $string)) {
+        if (! preg_match('/^ *rgba\( *\d{1,3} *, *\d{1,3} *, *\d{1,3} *, *(?:[01]+(?:\.\d+)?|\.\d+) *\) *$/i', $string)) {
             throw InvalidColorValue::malformedRgbaColorString($string);
         }
     }
 
     public static function argbColorString(string $string): void
     {
-        if (! preg_match('/^ *argb\( *' . self::ALPHA_CHANNEL . ' *, *\d{1,3} *, *\d{1,3} *, *\d{1,3} *\) *$/i', $string)) {
+        if (! preg_match('/^ *argb\( *(?:[01]+(?:\.\d+)?|\.\d+) *, *\d{1,3} *, *\d{1,3} *, *\d{1,3} *\) *$/i', $string)) {
             throw InvalidColorValue::malformedArgbColorString($string);
         }
     }
