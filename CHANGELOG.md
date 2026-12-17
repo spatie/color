@@ -2,6 +2,23 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.5 - 2026-12-17
+
+### Fixed
+
+- Round RGB output values from CMYK and XYZ conversions to the nearest integer instead of truncating them. CIELab conversions through XYZ receive the same correction.
+- Fix one-unit channel losses in RGB round trips through CMYK, XYZ and CIELab.
+
+### Output compatibility
+
+Conversion output values are now rounded. RGB, hex and derived color values can therefore differ from earlier releases. For example, `cmyk(17%,8%,0%,20%)` now converts to `#a9bccc` instead of `#a9bbcc`, and `cmyk(0%,0%,0%,50%)` converts to `#808080` instead of `#7f7f7f`.
+
+String formatting, HSB hue rounding, and HSB saturation/brightness precision are unchanged.
+
+Thanks @codemaster844 for the fix and regression tests in https://github.com/spatie/color/pull/109.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.4...2.1.5
+
 ## 2.1.4 - 2026-12-16
 
 ### Fixed
