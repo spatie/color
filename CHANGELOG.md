@@ -2,6 +2,19 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.6 - 2026-12-17
+
+### Fixed
+
+- Reject empty and space-only alpha channels in RGBA and ARGB strings instead of treating them as fully transparent colors. Explicit zero, one, fractions such as `.555`, and previously accepted leading-zero values remain supported.
+- Correct the README usage example's conversion results, Hex alpha accessor, and contrast ratio to match 2.1.5 output.
+
+No color conversion or contrast calculation changes are included in this release.
+
+Thanks @manch1915 for the fix in https://github.com/spatie/color/pull/111 and @abdullahjdev for the documentation corrections in https://github.com/spatie/color/pull/110.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.5...2.1.6
+
 ## 2.1.5 - 2026-12-17
 
 ### Fixed
