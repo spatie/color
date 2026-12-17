@@ -26,9 +26,9 @@ final class Convert
     public static function cmykValueToRgb(float $cyan, float $magenta, float $yellow, float $key): array
     {
         return [
-            (int) (255 * (1 - $cyan) * (1 - $key)),
-            (int) (255 * (1 - $magenta) * (1 - $key)),
-            (int) (255 * (1 - $yellow) * (1 - $key)),
+            (int) round(255 * (1 - $cyan) * (1 - $key)),
+            (int) round(255 * (1 - $magenta) * (1 - $key)),
+            (int) round(255 * (1 - $yellow) * (1 - $key)),
         ];
     }
 
@@ -271,9 +271,9 @@ final class Convert
         $b = $b > 0.0031308 ? 1.055 * pow($b, (1 / 2.4)) - 0.055 : 12.92 * $b;
 
         return [
-            (int) max(0, min(255, $r * 255)),
-            (int) max(0, min(255, $g * 255)),
-            (int) max(0, min(255, $b * 255)),
+            (int) round(max(0, min(255, $r * 255))),
+            (int) round(max(0, min(255, $g * 255))),
+            (int) round(max(0, min(255, $b * 255))),
         ];
     }
 }

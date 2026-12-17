@@ -155,3 +155,27 @@ it('can be converted to xyz', function () {
         ->and($xyz->y())->toBe(31.4749)
         ->and($xyz->z())->toBe(99.0308);
 })->skip();
+
+it('keeps its channels when converted to cmyk and back', function (int $red, int $green, int $blue) {
+    $rgb = (new Rgb($red, $green, $blue))->toCmyk()->toRgb();
+
+    expect([$rgb->red(), $rgb->green(), $rgb->blue()])->toBe([$red, $green, $blue]);
+})->with([
+    [98, 240, 243],
+    [169, 188, 204],
+    [1, 2, 3],
+    [254, 253, 252],
+]);
+
+it('keeps its channels when converted to xyz or CIELab and back', function (int $red, int $green, int $blue) {
+    $fromXyz = (new Rgb($red, $green, $blue))->toXyz()->toRgb();
+    $fromLab = (new Rgb($red, $green, $blue))->toCIELab()->toRgb();
+
+    expect([$fromXyz->red(), $fromXyz->green(), $fromXyz->blue()])->toBe([$red, $green, $blue])
+        ->and([$fromLab->red(), $fromLab->green(), $fromLab->blue()])->toBe([$red, $green, $blue]);
+})->with([
+    [121, 66, 189],
+    [55, 155, 255],
+    [1, 2, 3],
+    [254, 253, 252],
+]);

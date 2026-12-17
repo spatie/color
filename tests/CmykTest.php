@@ -45,17 +45,18 @@ it('can be converted to CIELab', function () {
     $cmyk = new Cmyk(0.17, 0.08, 0, 0.2);
     $lab = $cmyk->toCIELab();
 
-    expect($lab->l())->toBe(75.04)
-        ->and($lab->a())->toBe(-2.61)
-        ->and($lab->b())->toBe(-10.65);
+    expect($lab->l())->toBe(75.3)
+        ->and($lab->a())->toBe(-3.14)
+        ->and($lab->b())->toBe(-10.25);
 });
 
 it('can be converted to hex', function () {
     $cmyk = new Cmyk(0.17, 0.08, 0, 0.2);
     $hex = $cmyk->toHex();
 
+    // 255 * (1 - 0.08) * (1 - 0.2) = 187.68
     expect($hex->red())->toBe('a9')
-        ->and($hex->green())->toBe('bb')
+        ->and($hex->green())->toBe('bc')
         ->and($hex->blue())->toBe('cc');
 });
 
