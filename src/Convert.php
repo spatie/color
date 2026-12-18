@@ -171,7 +171,7 @@ final class Convert
             }
         }
 
-        return [round($hue * 360, 2), round($saturation, 2) * 100, round($brightness, 2) * 100];
+        return [round($hue * 360, 2), round($saturation * 100, 2), round($brightness * 100, 2)];
     }
 
     /** @return array{float, float, float} */
