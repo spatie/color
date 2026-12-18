@@ -69,9 +69,15 @@ dataset('contrast_colors', [
     [Hex::fromString('#ffffff'), Hex::fromString('#ffffff'), 1.0],
     [Hex::fromString('#ffffff'), Hex::fromString('#000000'), 21.0],
     [Hex::fromString('#000000'), Hex::fromString('#000000'), 1.0],
-    [Hex::fromString('#faebd7'), Hex::fromString('#8a2be2'), 5.16],
-    [Hex::fromString('#ff1493'), Hex::fromString('#cd5c5c'), 1.08],
-    [Hex::fromString('#f0fff0'), Hex::fromString('#191970'), 15.05],
+    [Hex::fromString('#faebd7'), Hex::fromString('#8a2be2'), 5.09],
+    [Hex::fromString('#ff1493'), Hex::fromString('#cd5c5c'), 1.09],
+    [Hex::fromString('#f0fff0'), Hex::fromString('#191970'), 14.33],
+    [Hex::fromString('#585858'), Hex::fromString('#000000'), 2.95],
+    [Hex::fromString('#5a5a5a'), Hex::fromString('#000000'), 3.04],
+    [Hex::fromString('#767676'), Hex::fromString('#ffffff'), 4.54],
+    [Hex::fromString('#777777'), Hex::fromString('#ffffff'), 4.48],
+    [Hex::fromString('#949494'), Hex::fromString('#000000'), 6.92],
+    [Hex::fromString('#959595'), Hex::fromString('#000000'), 7.01],
 ]);
 
 dataset('hsla_string_and_rgb_values', function () {
