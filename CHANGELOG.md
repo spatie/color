@@ -2,6 +2,34 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.7 - 2026-12-18
+
+### Fixed
+
+- Calculate relative luminance using the WCAG 2.x piecewise sRGB transfer function instead of the previous gamma 2.2 approximation.
+- Update contrast reference values and cover the transfer-function boundary, channel weights, reversed arguments and both sides of the 3.0, 4.5 and 7.0 thresholds.
+
+### Contrast numbers change
+
+Existing luminance and contrast results can change. Recheck accessibility decisions that compare contrast numbers with a threshold. These examples show the two-decimal values returned by `Contrast::ratio()`:
+
+| Colors | Before | 2.1.7 |
+| --- | ---: | ---: |
+| `#c19acd` / `#644a9a` | 3.01 | 2.94 |
+| `#747474` / `#000000` | 4.54 | 4.49 |
+| `#949494` / `#000000` | 7.04 | 6.92 |
+| `#f0fff0` / `#191970` | 15.05 | 14.33 |
+
+Black/white (21.0) and identical-color (1.0) ratios are unchanged. Changes are not limited to 5%: one pair in a deterministic sample changed from 7.41 to 6.83, about 7.86%.
+
+`Contrast::ratio()` still rounds to two decimal places. WCAG pass/fail checks require unrounded values. For example, `#4c804c` on black is approximately 4.499329 and fails 4.5, although the method returns 4.50. Use `Contrast::calculateLuminance()` for each hex color and calculate `(max($l1, $l2) + 0.05) / (min($l1, $l2) + 0.05)` without rounding for strict checks. Alpha compositing behavior is unchanged.
+
+The CMYK/XYZ rounding and alpha-validation fixes from 2.1.5 and 2.1.6 remain included. This release adds no unrelated runtime changes.
+
+Thanks @codemaster844 for the correction in https://github.com/spatie/color/pull/108.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.6...2.1.7
+
 ## 2.1.6 - 2026-12-17
 
 ### Fixed
