@@ -2,6 +2,27 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.8 - 2026-12-18
+
+### Fixed
+
+- Preserve fractional HSB saturation and brightness when converting from RGB. Both percentages now round to two decimal places after scaling, following the hue correction in #104 and the output-rounding approach in #109.
+- Fix RGB round-trips through HSB for near-black and near-white colors, including `rgb(1,0,0)` and `rgb(255,254,254)`.
+
+### HSB output changes
+
+HSB saturation and brightness accessors now retain hundredths of a percentage point instead of whole percentage points. For `rgb(128,102,102)`, saturation changes from `20` to `20.31` and brightness from `50` to `50.2`. Across all 24-bit RGB colors, saturation changes by at most 0.50 percentage points and brightness by at most 0.49 percentage points. Hue output is unchanged.
+
+`Hsb::__toString()` still rounds to whole degrees and whole percentages. Its output can change near rounding boundaries: `rgb(1,1,199)` now produces `hsb(240,100%,78%)` instead of `hsb(240,99%,78%)`. This double-rounding effect changes 78,048 of the 16,777,216 possible RGB-to-HSB strings, about 0.47%. HSB strings remain lossy; keep the HSB object when converting back to RGB if you need to preserve the original channels.
+
+An exhaustive check of all 16,777,216 RGB colors found no RGB-to-HSB-to-RGB round-trip failures with this fix, compared with 13,106,624 before it. The combined test suite passed with 324 tests and 5 existing skips.
+
+This release includes #112 and changelog updates only, on top of 2.1.7. The earlier rounding, alpha-validation and WCAG contrast fixes remain included.
+
+Thanks @manch1915 for the fix and regression tests in https://github.com/spatie/color/pull/112.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.7...2.1.8
+
 ## 2.1.7 - 2026-12-18
 
 ### Fixed
