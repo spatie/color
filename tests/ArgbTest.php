@@ -29,15 +29,21 @@ it('cant be initialized with an alpha value higher than 1', function () {
     new Argb(1.5, 255, 255, 255);
 })->throws(InvalidColorValue::class);
 
-it('can be created from a string', function () {
-    $argb = Argb::fromString('argb(0.5,55,155,255)');
+it('can be created from a string', function (string $alpha, float $expectedAlpha) {
+    $argb = Argb::fromString("argb({$alpha},55,155,255)");
 
     expect($argb)->toBeInstanceOf(Argb::class)
-        ->and($argb->alpha())->toBe(0.5)
+        ->and($argb->alpha())->toBe($expectedAlpha)
         ->and($argb->red())->toBe(55)
         ->and($argb->green())->toBe(155)
         ->and($argb->blue())->toBe(255);
-});
+})->with([
+    ['0', 0.0],
+    ['1', 1.0],
+    ['0.5', 0.5],
+    ['00.25', 0.25],
+    ['01.0', 1.0],
+]);
 
 it('can be created with an opacity value without leading zero', function () {
     $argb = Argb::fromString('argb(.555,55,155,255)');
@@ -72,6 +78,10 @@ it('can be created from a string with spaces', function () {
 it('cant be created from malformed string', function () {
     Argb::fromString('argb(0.5,55,155,255');
 })->throws(InvalidColorValue::class);
+
+it('rejects a missing alpha channel', function (string $alpha) {
+    Argb::fromString("argb({$alpha},55,155,255)");
+})->with(['', '   '])->throws(InvalidColorValue::class);
 
 it('cant be created from a string with text around', function () {
     Argb::fromString('abc argb(0.5,55,155,255) abc');

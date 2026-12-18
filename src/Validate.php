@@ -87,14 +87,14 @@ final class Validate
 
     public static function rgbaColorString(string $string): void
     {
-        if (! preg_match('/^ *rgba\( *\d{1,3} *, *\d{1,3} *, *\d{1,3} *, *[0-1]*(\.\d{1,})? *\) *$/i', $string)) {
+        if (! preg_match('/^ *rgba\( *\d{1,3} *, *\d{1,3} *, *\d{1,3} *, *(?:[01]+(?:\.\d+)?|\.\d+) *\) *$/i', $string)) {
             throw InvalidColorValue::malformedRgbaColorString($string);
         }
     }
 
     public static function argbColorString(string $string): void
     {
-        if (! preg_match('/^ *argb\( *[0-1]*(\.\d{1,})? *, *\d{1,3} *, *\d{1,3} *, *\d{1,3} *\) *$/i', $string)) {
+        if (! preg_match('/^ *argb\( *(?:[01]+(?:\.\d+)?|\.\d+) *, *\d{1,3} *, *\d{1,3} *, *\d{1,3} *\) *$/i', $string)) {
             throw InvalidColorValue::malformedArgbColorString($string);
         }
     }
