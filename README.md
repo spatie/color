@@ -52,7 +52,7 @@ echo $argb; // argb(0.50,55,155,255)
 $hex2 = Hex::fromString('#2d78c8');
 
 $ratio = Contrast::ratio(Hex::fromString('#f0fff0'), Hex::fromString('#191970')); 
-echo $ratio; // 15.05
+echo $ratio; // 14.33
 
 $cie76_distance = Distance::CIE76($rgb, $hex2);
 $cie76_distance = Distance::CIE76('rgba(55,155,255,1)', '#2d78c8'); // Outputs the same thing, Factory is built-in to all comparison functions
@@ -67,6 +67,10 @@ echo $cie94_textiles_distance; // 7.0926538068477
 $ciede2000_distance = Distance::CIEDE2000($rgb, $hex2);
 echo $ciede2000_distance; // 12.711957696300898
 ```
+
+`Contrast::calculateLuminance()` uses the [WCAG relative luminance formula](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance). As of 2.1.7, this replaces the previous gamma approximation, so contrast numbers can change and cross the 3.0, 4.5 or 7.0 thresholds. For example, `#949494` on black now returns 6.92 instead of 7.04.
+
+`Contrast::ratio()` still rounds to two decimal places. WCAG requires unrounded values for pass/fail checks: `#4c804c` on black has a ratio of approximately 4.499329, which fails 4.5 even though this method returns 4.50. For strict threshold checks, use the unrounded luminances from `Contrast::calculateLuminance()` and calculate `(max($l1, $l2) + 0.05) / (min($l1, $l2) + 0.05)` without rounding.
 
 ## Support us
 
