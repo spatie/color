@@ -142,3 +142,17 @@ it('can be converted to xyz', function () {
         ->and($xyz->y())->toBe(31.4791)
         ->and($xyz->z())->toBe(99.0395);
 });
+
+it('clamps converted xyz components to their supported range', function (CIELab $lab, string $xyz, string $hex) {
+    expect((string) $lab->toXyz())->toBe($xyz)
+        ->and((string) $lab->toHex())->toBe($hex);
+})->with([
+    'z too low' => [new CIELab(50, 0, 100), 'xyz(17.5064,18.4187,0)', '#917400'],
+    'x too low' => [new CIELab(20, -100, 0), 'xyz(0,2.9891,3.2546)', '#00442f'],
+    'x and z too low' => [new CIELab(0, -110, 110), 'xyz(0,0,0)', '#000000'],
+    'x just above zero' => [new CIELab(20, -86.2, 0), 'xyz(0.0002,2.9891,3.2546)', '#00442f'],
+    'x too high' => [new CIELab(80, 110, 0), 'xyz(95.047,56.6813,61.7163)', '#ff72ca'],
+    'z too high' => [new CIELab(50, 0, -110), 'xyz(17.5064,18.4187,108.883)', '#0081ff'],
+    'black' => [new CIELab(0, 0, 0), 'xyz(0,0,0)', '#000000'],
+    'white' => [new CIELab(100, 0, 0), 'xyz(95.047,100,108.883)', '#ffffff'],
+]);
