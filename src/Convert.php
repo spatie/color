@@ -15,9 +15,9 @@ final class Convert
         $y = pow($y, 3) > 0.008856 ? pow($y, 3) : ($y - 16 / 116) / 7.787;
         $z = pow($z, 3) > 0.008856 ? pow($z, 3) : ($z - 16 / 116) / 7.787;
 
-        $x = min(round(95.047 * $x, 4), 95.047);
-        $y = min(round(100.000 * $y, 4), 100);
-        $z = min(round(108.883 * $z, 4), 108.883);
+        $x = max(0, min(round(95.047 * $x, 4), 95.047));
+        $y = max(0, min(round(100.000 * $y, 4), 100));
+        $z = max(0, min(round(108.883 * $z, 4), 108.883));
 
         return [$x, $y, $z];
     }

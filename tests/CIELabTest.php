@@ -142,3 +142,11 @@ it('can be converted to xyz', function () {
         ->and($xyz->y())->toBe(31.4791)
         ->and($xyz->z())->toBe(99.0395);
 });
+
+it('can be converted when the color is outside of the xyz range', function (CIELab $lab, string $xyz, string $hex) {
+    expect((string) $lab->toXyz())->toBe($xyz)
+        ->and((string) $lab->toHex())->toBe($hex);
+})->with([
+    'z too low' => [new CIELab(50, 0, 100), 'xyz(17.5064,18.4187,0)', '#917400'],
+    'x too low' => [new CIELab(20, -100, 0), 'xyz(0,2.9891,3.2546)', '#00442f'],
+]);
