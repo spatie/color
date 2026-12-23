@@ -2,6 +2,23 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.9 - 2026-12-23
+
+### Fixed
+
+- Clamp negative XYZ components to zero when converting CIELab colors, matching the existing upper-bound clamping. Inputs accepted by `CIELab`, such as `CIELab(50, 0, 100)` and `CIELab(20, -100, 0)`, now convert instead of throwing `InvalidColorValue`.
+- Cover negative X and Z, simultaneous negative components, a small positive X, existing upper bounds, and black and white in conversion tests.
+
+`CIELab(50, 0, 100)` now converts to `xyz(17.5064,18.4187,0)` and `#917400`. This uses the package's existing component-clipping approach; it does not add a new gamut-mapping algorithm. Direct `Xyz` construction still rejects out-of-range components.
+
+A grid of 53,429 accepted CIELab inputs produced 10,962 conversion exceptions before the fix and none after it. Every previously successful XYZ and hex result in that grid stayed unchanged.
+
+This release includes #113 and changelog updates only, on top of 2.1.8.
+
+Thanks @Lelevinson for the fix and regression tests in https://github.com/spatie/color/pull/113.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.8...2.1.9
+
 ## 2.1.8 - 2026-12-18
 
 ### Fixed
