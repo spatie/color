@@ -2,6 +2,21 @@
 
 All notable changes to `color` will be documented in this file
 
+## 2.1.10 - 2026-12-24
+
+### Fixed
+
+- Accept negative hues in HSLA strings, matching HSL and allowing negative-hue HSLA output to be parsed again.
+- Accept fractional alpha forms such as `.5`, `.555`, `0.555` and `1.000`, matching RGBA and ARGB. Malformed alpha values and values outside 0 to 1 remain rejected.
+
+Color conversion and string output formatting are unchanged.
+
+This release includes #115 and changelog updates only, on top of 2.1.9. The negative XYZ conversion fix from #113 remains included in 2.1.9.
+
+Thanks @bardrop for the fix and regression tests in https://github.com/spatie/color/pull/115.
+
+**Full Changelog**: https://github.com/spatie/color/compare/2.1.9...2.1.10
+
 ## 2.1.9 - 2026-12-23
 
 ### Fixed
