@@ -1,6 +1,7 @@
 <?php
 
 use Spatie\Color\Exceptions\InvalidColorValue;
+use Spatie\Color\Hsl;
 use Spatie\Color\Hsla;
 
 it('is initializable', function () {
@@ -65,6 +66,37 @@ it('can be created from a string with spaces', function () {
         ->and($hsla->saturation())->toBe(35.0)
         ->and($hsla->lightness())->toBe(17.0)
         ->and($hsla->alpha())->toBe(0.89);
+});
+
+it('can be created from a string with any alpha notation', function (string $alpha, float $expected) {
+    $hsla = Hsla::fromString("hsla(205,35%,17%,{$alpha})");
+
+    expect($hsla->alpha())->toBe($expected);
+})->with([
+    'no leading zero' => ['.5', 0.5],
+    'three decimals' => ['0.555', 0.555],
+    'three decimals without leading zero' => ['.555', 0.555],
+    'one with three decimals' => ['1.000', 1.0],
+    'zero' => ['0', 0.0],
+    'one' => ['1', 1.0],
+]);
+
+it('cant be created from a string with an invalid alpha value', function (string $alpha) {
+    Hsla::fromString("hsla(205,35%,17%,{$alpha})");
+})->with(['', ' ', '.', '1.', '1.555', '11', '2', '-0.5'])->throws(InvalidColorValue::class);
+
+it('can be created from a string with a negative hue', function () {
+    $hsla = Hsla::fromString('hsla(-30, 50%, 50%, 0.5)');
+
+    expect($hsla->hue())->toBe(-30.0)
+        ->and((string) $hsla->toRgba())->toBe((string) Hsla::fromString('hsla(330, 50%, 50%, 0.5)')->toRgba());
+});
+
+it('can parse its own string when the hue is negative', function () {
+    $string = (string) Hsl::fromString('hsl(-30, 50%, 50%)')->toHsla(0.5);
+
+    expect($string)->toBe('hsla(-30,50%,50%,0.5)')
+        ->and((string) Hsla::fromString($string))->toBe($string);
 });
 
 it('cant be created from malformed string', function () {
